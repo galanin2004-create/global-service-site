@@ -39,9 +39,12 @@ a{text-decoration:none;color:inherit;}
 @media(max-width:900px){
   .nav-links,.nav-phone{display:none;}
   .burger{display:block;}
-  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--graphite);padding:24px 28px;gap:20px;border-bottom:2px solid var(--signal);}
-  .nav-links.open a{font-size:15px;}
-  .nav-phone.open{display:flex;position:fixed;top:calc(64px + 240px);left:0;right:0;background:var(--graphite);padding:0 28px 24px;border-bottom:2px solid rgba(229,67,42,0.3);}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--graphite);padding:28px;gap:20px;border-bottom:none;z-index:300;}
+  .nav-links.open a{font-size:16px;color:var(--paper);}
+  .nav-links.open .mob-phone{display:flex;align-items:center;gap:10px;padding-top:20px;margin-top:8px;border-top:1px solid var(--rule-light);font-size:16px;font-weight:700;color:var(--signal);}
+  .mob-phone{display:none;}
+  .nav-overlay{display:none;position:fixed;inset:0;top:64px;background:rgba(0,0,0,0.5);z-index:299;}
+  .nav-overlay.open{display:block;}
 }
 
 /* ═══ SECTIONS ═══ */
@@ -164,6 +167,58 @@ a{text-decoration:none;color:inherit;}
 /* ═══ FOCUS & MOTION ═══ */
 a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px;}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.cta-btn svg,.cta-btn{transition:none;}.svc{transition:none;}}
+
+/* ═══ MOBILE ═══ */
+@media(max-width:480px){
+  .hero-main{flex-direction:column;gap:16px;}
+  .hero-globe{width:56px;height:56px;}
+  .hero h1{font-size:clamp(40px,12vw,56px);}
+  .hero-subt{letter-spacing:.1em;font-size:12px;}
+  .hero-tagline{font-size:18px;}
+  .hero-scroll{display:none;}
+
+  .sec{padding:56px 20px;}
+  .eyebrow{margin-bottom:28px;font-size:11px;}
+  .sec-title{font-size:clamp(26px,7vw,36px);}
+  .sec-sub{font-size:15px;margin-top:14px;}
+
+  .about-lead{font-size:22px;}
+  .about-body{font-size:15px;margin-top:16px;}
+  .about-since{font-size:15px;}
+  .stats-rail>div{min-width:120px;}
+  .stat-n{font-size:28px;}
+
+  .svc{padding:24px 16px;}
+  .svc-name{font-size:20px;}
+  .svc-desc{font-size:14px;}
+
+  .proj-grid{grid-template-columns:1fr 1fr;}
+  .proj{padding:20px 12px 20px 0;}
+  .proj-n{font-size:28px;}
+  .proj-u{font-size:13px;margin-top:6px;}
+
+  .partner-card{padding:20px;}
+  .partner-card-head{flex-direction:column;align-items:flex-start;gap:6px;}
+  .partner-card-name{font-size:20px;}
+  .partner-card-desc{font-size:14px;}
+
+  .res-card{min-height:auto;padding:24px;}
+  .res-val{font-size:32px;}
+  .res-desc{font-size:14px;}
+
+  .cta-inner{flex-direction:column;align-items:flex-start;gap:24px;}
+  .cta-text{font-size:26px;}
+  .cta-btn{width:100%;justify-content:center;padding:16px 24px;}
+
+  .contact-head{font-size:28px;margin-bottom:28px;}
+  .contact-grid{grid-template-columns:1fr;gap:28px;}
+  .contact-block p{font-size:18px;}
+  .contact-hotline{flex-direction:column;align-items:flex-start;gap:16px;padding:20px;}
+
+  .footer{flex-direction:column;align-items:flex-start;gap:16px;}
+  .footer-logo span{font-size:18px;}
+  .footer-copy{font-size:11px;}
+}
 </style>
 
 <!-- NAV -->
@@ -180,7 +235,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-off
       <li><a href="#partners" class="mono">Партнёры</a></li>
       <li><a href="#resources" class="mono">Ресурсы</a></li>
       <li><a href="#contact" class="mono">Контакты</a></li>
+      <li><a href="tel:+74952588831" class="mob-phone mono">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +7 495 258-88-31
+      </a></li>
     </ul>
+    <div class="nav-overlay" id="navOverlay"></div>
     <a href="tel:+74952588831" class="nav-phone mono">
       <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
       +7 495 258-88-31
@@ -453,26 +513,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-off
 <script>
 const burger = document.getElementById('burger');
 const navLinks = document.getElementById('navLinks');
-burger.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
+const overlay = document.getElementById('navOverlay');
+function toggleMenu(open) {
+  const isOpen = typeof open === 'boolean' ? open : !navLinks.classList.contains('open');
+  navLinks.classList.toggle('open', isOpen);
+  overlay.classList.toggle('open', isOpen);
   const spans = burger.querySelectorAll('span');
-  if (navLinks.classList.contains('open')) {
+  if (isOpen) {
     spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
     spans[1].style.opacity = '0';
     spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+    document.body.style.overflow = 'hidden';
   } else {
     spans[0].style.transform = '';
     spans[1].style.opacity = '';
     spans[2].style.transform = '';
+    document.body.style.overflow = '';
   }
-});
+}
+burger.addEventListener('click', () => toggleMenu());
+overlay.addEventListener('click', () => toggleMenu(false));
 navLinks.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    const spans = burger.querySelectorAll('span');
-    spans[0].style.transform = '';
-    spans[1].style.opacity = '';
-    spans[2].style.transform = '';
-  });
+  a.addEventListener('click', () => toggleMenu(false));
 });
 </script>
