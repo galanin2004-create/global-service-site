@@ -1,0 +1,478 @@
+<title>Global Service — Инфраструктура ритейл-маркетинга</title>
+<style>
+:root {
+  --signal: #E5432A;
+  --signal-hover: #cc3920;
+  --graphite: #1A1815;
+  --paper: #F4F1EA;
+  --concrete: #8A857C;
+  --steel: #2E6FE0;
+  --body-text: #4a4740;
+  --rule: rgba(26,24,21,0.13);
+  --rule-light: rgba(244,241,234,0.12);
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--graphite);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+img{max-width:100%;display:block;}
+ul{list-style:none;}
+a{text-decoration:none;color:inherit;}
+.mono{font-family:'SF Mono','Cascadia Mono',Consolas,'Liberation Mono',monospace;}
+.wrap{max-width:1320px;margin:0 auto;width:100%;}
+
+/* ═══ NAV ═══ */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;background:rgba(26,24,21,0.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(229,67,42,0.12);display:flex;align-items:center;padding:0 clamp(20px,4vw,56px);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1400px;margin:0 auto;}
+.nav-logo{display:flex;align-items:center;gap:10px;color:var(--paper);}
+.nav-logo svg{width:26px;height:26px;flex:none;}
+.nav-logo span{font-size:14px;font-weight:800;letter-spacing:0.04em;}
+.nav-links{display:flex;gap:clamp(16px,2.5vw,32px);}
+.nav-links a{font-size:12px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--concrete);transition:color .2s;}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--paper);}
+.nav-phone{display:flex;align-items:center;gap:8px;color:var(--paper);font-size:14px;font-weight:700;}
+.nav-phone svg{width:16px;height:16px;stroke:var(--signal);fill:none;}
+
+.burger{display:none;background:none;border:none;cursor:pointer;padding:4px;}
+.burger span{display:block;width:24px;height:2px;background:var(--paper);margin:5px 0;transition:transform .25s,opacity .2s;}
+
+@media(max-width:900px){
+  .nav-links,.nav-phone{display:none;}
+  .burger{display:block;}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:64px;left:0;right:0;background:var(--graphite);padding:24px 28px;gap:20px;border-bottom:2px solid var(--signal);}
+  .nav-links.open a{font-size:15px;}
+  .nav-phone.open{display:flex;position:fixed;top:calc(64px + 240px);left:0;right:0;background:var(--graphite);padding:0 28px 24px;border-bottom:2px solid rgba(229,67,42,0.3);}
+}
+
+/* ═══ SECTIONS ═══ */
+.sec{padding:clamp(64px,10vw,120px) clamp(20px,4vw,56px);}
+.sec--dark{background:var(--graphite);color:var(--paper);}
+.sec--light{background:var(--paper);color:var(--graphite);}
+.sec--signal{background:var(--signal);color:#fff;}
+
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--concrete);margin-bottom:clamp(32px,5vw,56px);}
+.eyebrow::before{content:'';width:10px;height:10px;background:var(--signal);flex:none;}
+
+.sec-title{font-size:clamp(32px,5vw,60px);font-weight:800;letter-spacing:-0.025em;line-height:1.08;text-wrap:balance;}
+.sec-sub{font-size:clamp(16px,1.5vw,20px);line-height:1.6;color:var(--body-text);margin-top:20px;max-width:760px;}
+
+/* ═══ HERO ═══ */
+.hero{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-top:64px;position:relative;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(244,241,234,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,234,0.035) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;}
+.hero-inner{position:relative;z-index:1;}
+.hero-tag{display:flex;align-items:center;gap:12px;margin-bottom:clamp(40px,7vw,80px);}
+.hero-tag .dot{width:10px;height:10px;background:var(--signal);}
+.hero-tag span{font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--concrete);}
+.hero-main{display:flex;align-items:flex-start;gap:clamp(20px,3.5vw,44px);}
+.hero-globe{flex:none;width:clamp(64px,9vw,130px);height:clamp(64px,9vw,130px);margin-top:.08em;}
+.hero h1{font-size:clamp(44px,8.5vw,134px);font-weight:800;letter-spacing:-0.03em;line-height:.9;}
+.hero h1 .dot-r{color:var(--signal);}
+.hero-subt{font-size:clamp(13px,1.6vw,19px);letter-spacing:.22em;text-transform:uppercase;color:var(--concrete);margin-top:clamp(18px,2.5vw,32px);}
+.hero-bot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:clamp(40px,7vw,80px);flex-wrap:wrap;gap:20px;}
+.hero-tagline{font-size:clamp(20px,2.8vw,36px);font-weight:700;letter-spacing:-0.01em;}
+.hero-scroll{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--concrete);font-size:11px;letter-spacing:.14em;text-transform:uppercase;}
+.hero-scroll .arrow{width:24px;height:24px;stroke:var(--signal);fill:none;animation:bounce 2s infinite;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.hero-scroll .arrow{animation:none;}}
+
+/* ═══ ABOUT ═══ */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(36px,5vw,72px);align-items:start;margin-top:36px;}
+.about-lead{font-size:clamp(22px,3vw,40px);font-weight:800;letter-spacing:-0.02em;line-height:1.14;text-wrap:balance;}
+.about-body{font-size:clamp(15px,1.3vw,18px);line-height:1.65;color:var(--body-text);margin-top:24px;max-width:640px;}
+.about-since{font-size:clamp(16px,1.8vw,22px);font-weight:700;color:var(--signal);letter-spacing:.04em;margin-bottom:16px;}
+.stats-rail{border-left:2px solid var(--graphite);padding-left:clamp(20px,2.5vw,40px);display:flex;flex-direction:column;gap:32px;}
+.stat-n{font-size:clamp(28px,3.5vw,48px);font-weight:800;letter-spacing:-0.02em;line-height:1;font-variant-numeric:tabular-nums;}
+.stat-n .a{color:var(--signal);}
+.stat-l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--concrete);margin-top:5px;}
+@media(max-width:800px){
+  .about-grid{grid-template-columns:1fr;}
+  .stats-rail{border-left:none;border-top:2px solid var(--graphite);padding-left:0;padding-top:28px;flex-direction:row;flex-wrap:wrap;gap:28px;}
+  .stats-rail>div{flex:1;min-width:140px;}
+}
+
+/* ═══ SERVICES ═══ */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0;margin-top:48px;border-top:2px solid var(--rule-light);}
+.svc{padding:clamp(24px,3vw,40px) clamp(18px,2vw,32px);border-bottom:1px solid var(--rule-light);border-right:1px solid var(--rule-light);transition:background .25s;}
+.svc:hover{background:rgba(229,67,42,0.06);}
+.svc-num{font-size:13px;letter-spacing:.1em;color:var(--signal);margin-bottom:16px;}
+.svc-name{font-size:clamp(20px,2.2vw,26px);font-weight:800;margin-bottom:12px;}
+.svc-desc{font-size:clamp(14px,1.1vw,16px);line-height:1.55;color:rgba(244,241,234,0.55);}
+@media(max-width:640px){.svc-grid{grid-template-columns:1fr;}.svc{border-right:none;}}
+
+/* ═══ PROJECTS / STATS ═══ */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;margin-top:48px;border-top:2px solid var(--graphite);}
+.proj{padding:clamp(24px,3vw,40px) clamp(16px,2vw,28px) clamp(24px,3vw,40px) 0;border-right:1px solid var(--rule);}
+.proj:last-child{border-right:none;}
+.proj-n{font-size:clamp(32px,4vw,56px);font-weight:800;letter-spacing:-0.02em;line-height:1;font-variant-numeric:tabular-nums;}
+.proj-n .a{color:var(--signal);}
+.proj-u{font-size:clamp(14px,1.2vw,17px);line-height:1.4;color:var(--body-text);margin-top:10px;}
+@media(max-width:640px){.proj-grid{grid-template-columns:1fr 1fr;}.proj{border-right:1px solid var(--rule);}.proj:nth-child(2n){border-right:none;}}
+
+/* ═══ PARTNERS ═══ */
+.partners-intro{font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:var(--concrete);margin-top:20px;max-width:720px;}
+.partners-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,32px);margin-top:48px;}
+.partner-card{border:1px solid var(--rule-light);padding:clamp(28px,3vw,40px);display:flex;flex-direction:column;gap:16px;transition:border-color .2s;}
+.partner-card:hover{border-color:rgba(229,67,42,0.4);}
+.partner-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.partner-card-name{font-size:clamp(20px,2.2vw,28px);font-weight:800;letter-spacing:-0.01em;}
+.partner-card-type{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);flex:none;}
+.partner-card-desc{font-size:clamp(14px,1.1vw,16px);line-height:1.55;color:rgba(244,241,234,0.5);}
+@media(max-width:640px){.partners-grid{grid-template-columns:1fr;}}
+
+/* ═══ RESOURCES ═══ */
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:48px;}
+.res-card{background:var(--graphite);color:var(--paper);padding:clamp(28px,3vw,44px);display:flex;flex-direction:column;justify-content:space-between;min-height:220px;position:relative;overflow:hidden;}
+.res-card::after{content:'';position:absolute;top:0;right:0;width:80px;height:4px;background:var(--signal);}
+.res-label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-bottom:16px;}
+.res-val{font-size:clamp(36px,4.5vw,56px);font-weight:800;letter-spacing:-0.02em;line-height:1;font-variant-numeric:tabular-nums;}
+.res-val .a{color:var(--signal);}
+.res-desc{font-size:clamp(14px,1.2vw,17px);line-height:1.5;color:var(--concrete);margin-top:12px;}
+@media(max-width:640px){.res-grid{grid-template-columns:1fr;}}
+
+/* ═══ CTA ═══ */
+.cta-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+.cta-text{font-size:clamp(26px,3.5vw,52px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;text-wrap:balance;}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;background:#fff;color:var(--signal);font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s,transform .15s;}
+.cta-btn:hover{background:var(--paper);transform:translateY(-2px);}
+.cta-btn:focus-visible{outline:2px solid #fff;outline-offset:4px;}
+.cta-btn svg{width:16px;height:16px;transition:transform .2s;}
+.cta-btn:hover svg{transform:translateX(4px);}
+
+/* ═══ CONTACT ═══ */
+.contact-head{font-size:clamp(32px,4.5vw,64px);font-weight:800;letter-spacing:-0.03em;line-height:1.06;text-wrap:balance;margin-bottom:clamp(36px,5vw,56px);}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(32px,4vw,56px);}
+.contact-block h3{font-size:12px;letter-spacing:.12em;color:var(--concrete);text-transform:uppercase;margin-bottom:14px;font-weight:400;}
+.contact-block p{font-size:clamp(18px,2vw,26px);font-weight:700;line-height:1.5;}
+.contact-block a{transition:color .2s;}
+.contact-block a:hover{color:var(--signal);}
+.contact-hotline{margin-top:clamp(32px,4vw,48px);padding:clamp(24px,3vw,36px);border:1px solid var(--rule-light);display:flex;align-items:center;gap:clamp(16px,2vw,28px);flex-wrap:wrap;}
+.hotline-icon{width:48px;height:48px;background:var(--signal);display:flex;align-items:center;justify-content:center;flex:none;}
+.hotline-icon svg{width:24px;height:24px;stroke:#fff;fill:none;}
+.hotline-text{font-size:clamp(14px,1.2vw,17px);color:var(--concrete);line-height:1.5;}
+.hotline-text strong{color:var(--paper);display:block;font-size:clamp(18px,2vw,24px);margin-bottom:4px;}
+
+/* ═══ FOOTER ═══ */
+.footer{display:flex;justify-content:space-between;align-items:flex-end;margin-top:clamp(56px,8vw,100px);padding-top:28px;border-top:1px solid var(--rule-light);flex-wrap:wrap;gap:20px;}
+.footer-logo{display:flex;align-items:center;gap:14px;}
+.footer-logo svg{width:40px;height:40px;}
+.footer-logo span{font-size:22px;font-weight:800;letter-spacing:-0.02em;}
+.footer-copy{font-size:13px;letter-spacing:.1em;color:var(--concrete);text-transform:uppercase;}
+
+/* ═══ GLOBE SVG ═══ */
+.gm circle,.gm line,.gm ellipse{stroke:var(--signal);stroke-width:9;fill:none;}
+
+/* ═══ FOCUS & MOTION ═══ */
+a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.cta-btn svg,.cta-btn{transition:none;}.svc{transition:none;}}
+</style>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <svg viewBox="0 0 120 120" class="gm"><circle cx="60" cy="60" r="52"/><line x1="10" y1="60" x2="110" y2="60"/><ellipse cx="60" cy="60" rx="24" ry="52"/></svg>
+      <span>GLOBAL SERVICE</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#company" class="mono">Компания</a></li>
+      <li><a href="#services" class="mono">Услуги</a></li>
+      <li><a href="#projects" class="mono">Проекты</a></li>
+      <li><a href="#partners" class="mono">Партнёры</a></li>
+      <li><a href="#resources" class="mono">Ресурсы</a></li>
+      <li><a href="#contact" class="mono">Контакты</a></li>
+    </ul>
+    <a href="tel:+74952588831" class="nav-phone mono">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +7 495 258-88-31
+    </a>
+    <button class="burger" id="burger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="sec sec--dark hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner wrap">
+    <div class="hero-tag mono"><div class="dot"></div><span>С 2001 года · Россия и СНГ</span></div>
+    <div class="hero-main">
+      <svg class="hero-globe gm" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><line x1="10" y1="60" x2="110" y2="60"/><ellipse cx="60" cy="60" rx="24" ry="52"/></svg>
+      <div>
+        <h1>GLOBAL<br>SERVICE<span class="dot-r">.</span></h1>
+        <div class="hero-subt mono">Инфраструктура ритейл-маркетинга</div>
+      </div>
+    </div>
+    <div class="hero-bot">
+      <div class="hero-tagline">Надёжность. Масштаб. Новаторский подход.</div>
+      <div class="hero-scroll mono">
+        <span>Узнать больше</span>
+        <svg class="arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY -->
+<section id="company" class="sec sec--light">
+  <div class="wrap">
+    <div class="eyebrow mono">Компания</div>
+    <div class="about-grid">
+      <div>
+        <div class="about-since mono">С 2001 ГОДА НА РЫНКЕ</div>
+        <div class="about-lead">Мы строим и обслуживаем инфраструктуру, через которую бренды встречаются с покупателем.</div>
+        <p class="about-body">Свыше 4&nbsp;миллионов реализованных проектов в&nbsp;области технического мерчандайзинга на&nbsp;российском рынке. Наши услуги постоянно расширяются, позволяя клиентам реализовать самые амбициозные проекты. Масштаб, скорость, качество работы и&nbsp;оптимально структурированная система управления проектами — наши отличительные черты.</p>
+        <p class="about-body">Собственная ресурсная база и команда обеспечивают гибкость и&nbsp;эффективность на&nbsp;каждом этапе — от&nbsp;производства до&nbsp;монтажа в&nbsp;точке продаж.</p>
+      </div>
+      <div class="stats-rail">
+        <div><div class="stat-n">4 000 000<span class="a">+</span></div><div class="stat-l mono">Реализованных проектов</div></div>
+        <div><div class="stat-n">30 000<span class="a"> м²</span></div><div class="stat-l mono">Складов по России</div></div>
+        <div><div class="stat-n">1 000 000<span class="a">+</span></div><div class="stat-l mono">Заявок в год</div></div>
+        <div><div class="stat-n">20 000<span class="a"> км</span></div><div class="stat-l mono">Среднее расстояние перевозок</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="sec sec--dark">
+  <div class="wrap">
+    <div class="eyebrow mono">Услуги</div>
+    <div class="sec-title">Полный цикл ритейл-маркетинга — от&nbsp;идеи до&nbsp;реализации в&nbsp;каждой точке продаж.</div>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="svc-num mono">01</div>
+        <div class="svc-name">Мерчандайзинг</div>
+        <div class="svc-desc">Технический мерчандайзинг и&nbsp;выкладка в&nbsp;федеральных сетях. Контроль стандартов, отчётность в&nbsp;реальном времени, покрытие по&nbsp;всей территории РФ.</div>
+      </div>
+      <div class="svc">
+        <div class="svc-num mono">02</div>
+        <div class="svc-name">Оформление промо-зон</div>
+        <div class="svc-desc">Проектирование, производство и&nbsp;монтаж промо-зон и&nbsp;островков в&nbsp;торговых точках. Более 1&nbsp;000 промо-зон оформлено за&nbsp;год.</div>
+      </div>
+      <div class="svc">
+        <div class="svc-num mono">03</div>
+        <div class="svc-name">Клиентские дни</div>
+        <div class="svc-desc">Организация и&nbsp;проведение клиентских мероприятий и&nbsp;акций в&nbsp;торговых сетях. Более 3&nbsp;000 клиентских дней ежегодно.</div>
+      </div>
+      <div class="svc">
+        <div class="svc-num mono">04</div>
+        <div class="svc-name">Сервис оборудования</div>
+        <div class="svc-desc">Ремонт и&nbsp;обслуживание торгового и&nbsp;рекламного оборудования. Около 200&nbsp;000 единиц отремонтировано за&nbsp;год.</div>
+      </div>
+      <div class="svc">
+        <div class="svc-num mono">05</div>
+        <div class="svc-name">Производство</div>
+        <div class="svc-desc">Изготовление рекламного и&nbsp;торгового оборудования под&nbsp;заказ. Собственные производственные мощности и&nbsp;60&nbsp;000 монтажей в&nbsp;год.</div>
+      </div>
+      <div class="svc">
+        <div class="svc-num mono">06</div>
+        <div class="svc-name">Дизайн-студия</div>
+        <div class="svc-desc">Разработка дизайна и&nbsp;визуальных решений для&nbsp;торговых пространств, промо-зон, POS-материалов и&nbsp;рекламного оборудования.</div>
+      </div>
+      <div class="svc">
+        <div class="svc-num mono">07</div>
+        <div class="svc-name">Логистика и&nbsp;склады</div>
+        <div class="svc-desc">Хранение, комплектация, доставка по&nbsp;РФ и&nbsp;ближнему зарубежью. Более 10&nbsp;000 грузовых отправок и&nbsp;30&nbsp;000&nbsp;м² складов.</div>
+      </div>
+      <div class="svc">
+        <div class="svc-num mono">08</div>
+        <div class="svc-name">Ближнее зарубежье</div>
+        <div class="svc-desc">Расширение проектов за&nbsp;пределы России — склад 5&nbsp;000&nbsp;м² в&nbsp;Казахстане и&nbsp;операционное покрытие стран СНГ.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="sec sec--light">
+  <div class="wrap">
+    <div class="eyebrow mono">Проекты в цифрах</div>
+    <div class="sec-title">Результаты, которые говорят за&nbsp;нас.</div>
+    <div class="sec-sub">Мы не&nbsp;рассказываем, как много умеем. Мы показываем цифры, сроки и&nbsp;результат.</div>
+    <div class="proj-grid">
+      <div class="proj">
+        <div class="proj-n">1 000<span class="a">+</span></div>
+        <div class="proj-u">Промо-зон оформлено за&nbsp;год</div>
+      </div>
+      <div class="proj">
+        <div class="proj-n">3 000<span class="a">+</span></div>
+        <div class="proj-u">Клиентских дней организовано</div>
+      </div>
+      <div class="proj">
+        <div class="proj-n">60 000</div>
+        <div class="proj-u">Монтажей произведено</div>
+      </div>
+      <div class="proj">
+        <div class="proj-n">200 000</div>
+        <div class="proj-u">Единиц оборудования отремонтировано</div>
+      </div>
+      <div class="proj">
+        <div class="proj-n">10 000<span class="a">+</span></div>
+        <div class="proj-u">Грузовых отправок по&nbsp;РФ</div>
+      </div>
+      <div class="proj">
+        <div class="proj-n">5 000<span class="a">+</span></div>
+        <div class="proj-u">Грузовиков принято на&nbsp;московском складе</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners" class="sec sec--dark">
+  <div class="wrap">
+    <div class="eyebrow mono">Партнёры и клиенты</div>
+    <div class="sec-title">Кто нам доверяет и&nbsp;с&nbsp;кем мы работаем.</div>
+    <div class="partners-intro">Внутригородскую логистику осуществляем самостоятельно. Междугородние перевозки — совместно с&nbsp;ведущими транспортными компаниями России. Обслуживаем крупнейшие бренды и&nbsp;федеральные сети.</div>
+    <div class="partners-grid">
+      <div class="partner-card">
+        <div class="partner-card-head">
+          <div class="partner-card-name">Логистические партнёры</div>
+          <div class="partner-card-type mono">Доставка</div>
+        </div>
+        <div class="partner-card-desc">Междугородняя и&nbsp;международная логистика: DPD, ПЭК и&nbsp;другие ведущие транспортные компании. Более 10&nbsp;000 грузовых отправок в&nbsp;год по&nbsp;территории РФ.</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-card-head">
+          <div class="partner-card-name">Финансовый сектор</div>
+          <div class="partner-card-type mono">Ритейл</div>
+        </div>
+        <div class="partner-card-desc">Оформление отделений, промо-зон и&nbsp;клиентских пространств для&nbsp;крупнейших банков и&nbsp;страховых компаний: ВТБ, Райффайзен, Сбербанк, РЕСО.</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-card-head">
+          <div class="partner-card-name">FMCG и&nbsp;ритейл</div>
+          <div class="partner-card-type mono">Мерчандайзинг</div>
+        </div>
+        <div class="partner-card-desc">Технический мерчандайзинг, производство и&nbsp;монтаж торгового оборудования для&nbsp;федеральных сетей и&nbsp;международных брендов.</div>
+      </div>
+      <div class="partner-card">
+        <div class="partner-card-head">
+          <div class="partner-card-name">Технологии и&nbsp;телеком</div>
+          <div class="partner-card-type mono">Оборудование</div>
+        </div>
+        <div class="partner-card-desc">Сервис, ремонт и&nbsp;обслуживание торгового и&nbsp;рекламного оборудования для&nbsp;технологических компаний и&nbsp;телеком-операторов.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources" class="sec sec--light">
+  <div class="wrap">
+    <div class="eyebrow mono">Наши ресурсы</div>
+    <div class="sec-title">Собственная инфраструктура — наше главное преимущество.</div>
+    <div class="res-grid">
+      <div class="res-card">
+        <div>
+          <div class="res-label mono">Склады Россия</div>
+          <div class="res-val">30 000<span class="a"> м²</span></div>
+          <div class="res-desc">Общая площадь складов по&nbsp;России. Хранение, комплектация и&nbsp;отправка оборудования и&nbsp;материалов.</div>
+        </div>
+      </div>
+      <div class="res-card">
+        <div>
+          <div class="res-label mono">Склад Казахстан</div>
+          <div class="res-val">5 000<span class="a"> м²</span></div>
+          <div class="res-desc">Складские площади в&nbsp;Казахстане для&nbsp;операций в&nbsp;ближнем зарубежье.</div>
+        </div>
+      </div>
+      <div class="res-card">
+        <div>
+          <div class="res-label mono">Московский хаб</div>
+          <div class="res-val">5 000<span class="a">+</span></div>
+          <div class="res-desc">Грузовых автомобилей принимает московский склад ежегодно.</div>
+        </div>
+      </div>
+      <div class="res-card">
+        <div>
+          <div class="res-label mono">Колл-центр</div>
+          <div class="res-val">24<span class="a">/7</span></div>
+          <div class="res-desc">Круглосуточная горячая линия. Приём и&nbsp;обработка заявок без&nbsp;выходных.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec sec--signal">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div class="cta-text">Готовы обсудить ваш проект?</div>
+      <a href="#contact" class="cta-btn">
+        Связаться
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec sec--dark">
+  <div class="wrap">
+    <div class="contact-head">Держим стандарт в&nbsp;каждой детали.</div>
+    <div class="contact-grid">
+      <div class="contact-block">
+        <h3 class="mono">Телефон</h3>
+        <p><a href="tel:+74952588831">+7 (495) 258-88-31</a></p>
+      </div>
+      <div class="contact-block">
+        <h3 class="mono">Бесплатный по РФ</h3>
+        <p><a href="tel:88002227057">8 (800) 222-70-57</a></p>
+      </div>
+      <div class="contact-block">
+        <h3 class="mono">Почта</h3>
+        <p><a href="mailto:info@globalservice.ru">info@globalservice.ru</a></p>
+      </div>
+      <div class="contact-block">
+        <h3 class="mono">Сайт</h3>
+        <p><a href="https://globalservice.ru" target="_blank" rel="noopener">globalservice.ru</a></p>
+      </div>
+    </div>
+    <div class="contact-hotline">
+      <div class="hotline-icon">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      </div>
+      <div class="hotline-text">
+        <strong>Горячая линия 24/7</strong>
+        Круглосуточный колл-центр для&nbsp;приёма и&nbsp;обработки заявок. Звонок по&nbsp;России бесплатный.
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footer-logo">
+        <svg viewBox="0 0 120 120" class="gm"><circle cx="60" cy="60" r="52"/><line x1="10" y1="60" x2="110" y2="60"/><ellipse cx="60" cy="60" rx="24" ry="52"/></svg>
+        <span>GLOBAL SERVICE</span>
+      </div>
+      <div class="footer-copy mono">&copy; Global Service 2001–2026</div>
+    </div>
+  </div>
+</section>
+
+<script>
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  const spans = burger.querySelectorAll('span');
+  if (navLinks.classList.contains('open')) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+  } else {
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  }
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    const spans = burger.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '';
+    spans[2].style.transform = '';
+  });
+});
+</script>
